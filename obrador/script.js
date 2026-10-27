@@ -116,8 +116,9 @@ document.addEventListener('DOMContentLoaded', () => {
         const p6 = studioCarousel.querySelector('.profile-6');
         const p8 = studioCarousel.querySelector('.profile-8');
         const p7 = studioCarousel.querySelector('.profile-7');
+        const pBabes = studioCarousel.querySelector('.profile-babes');
 
-        const allStudioImgs = [p1, p4, p3, p5, p2, p6, p8, p7];
+        const allStudioImgs = [p1, p4, p3, p5, p2, p6, p8, p7, pBabes].filter(Boolean);
         
         const delay = (ms) => new Promise(resolve => setTimeout(resolve, ms));
         const BB = 4000; // 4 seconds
@@ -163,6 +164,13 @@ document.addEventListener('DOMContentLoaded', () => {
                 p8.classList.remove('active');
                 p7.classList.add('active');
                 await delay(BB);
+
+                // cycle in Madrid Drain Cap
+                if (pBabes) {
+                    p7.classList.remove('active');
+                    pBabes.classList.add('active');
+                    await delay(BB);
+                }
             }
         }
         
