@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>US Nature Map</title>
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/style.css?v=2">
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -56,17 +56,23 @@
                 <!-- Click coordinates for calibration -->
             </div>
 
-            <div id="weather-legend">
-                <!-- Legend items injected by JS or static -->
-                <div class="legend-item"><img src="assets/icons/sunny.svg" class="legend-icon"> Sunny</div>
-                <div class="legend-item"><img src="assets/icons/partly_cloudy.svg" class="legend-icon"> P. Cloudy</div>
-                <div class="legend-item"><img src="assets/icons/cloudy.svg" class="legend-icon"> Cloudy</div>
-                <div class="legend-item"><img src="assets/icons/rain.svg" class="legend-icon"> Rain</div>
-                <div class="legend-item"><img src="assets/icons/snow.svg" class="legend-icon"> Snow</div>
-                <div class="legend-item"><img src="assets/icons/storm.svg" class="legend-icon"> Storm</div>
-                <div class="legend-item">
-                    <div class="legend-icon quake-marker-legend"></div> Earthquake
+            <div id="bottom-center-group">
+                <div id="weather-legend">
+                    <!-- Legend items injected by JS or static -->
+                    <div class="legend-item"><img src="assets/icons/sunny.svg" class="legend-icon"> Sunny</div>
+                    <div class="legend-item"><img src="assets/icons/partly_cloudy.svg" class="legend-icon"> P. Cloudy</div>
+                    <div class="legend-item"><img src="assets/icons/cloudy.svg" class="legend-icon"> Cloudy</div>
+                    <div class="legend-item"><img src="assets/icons/rain.svg" class="legend-icon"> Rain</div>
+                    <div class="legend-item"><img src="assets/icons/snow.svg" class="legend-icon"> Snow</div>
+                    <div class="legend-item"><img src="assets/icons/storm.svg" class="legend-icon"> Storm</div>
+                    <div class="legend-item">
+                        <div class="legend-icon quake-marker-legend"></div> Earthquake
+                    </div>
                 </div>
+
+                <a id="hearthstone-link" href="https://www.monatomicclock.com/obrador" title="Visit Obrador">
+                    <img id="hearthstone-ui" src="ObradorHearthStone.png" alt="Obrador Hearthstone">
+                </a>
             </div>
         </div>
     </div>
