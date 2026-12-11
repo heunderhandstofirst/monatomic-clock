@@ -6,7 +6,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Worldlight Atlas</title>
-    <link rel="stylesheet" href="css/styles.css?v=68">
+    <link rel="stylesheet" href="css/styles.css?v=69">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Share+Tech+Mono&display=swap"
@@ -36,15 +36,17 @@
                 </div>
             </div>
 
-            <!-- Injected middle element -->
-            <img id="hearthstone-ui" src="ObradorHearthStone.png" alt="Obrador Hearthstone">
+            <!-- Right Group: Align ObradorHearthStone bottom with Clock bottom -->
+            <div id="hud-right-group">
+                <img id="hearthstone-ui" src="ObradorHearthStone.png" alt="Obrador Hearthstone">
 
-            <div id="hud-top" class="glass-panel">
-                <div id="date-display" style="display:block; width:100%;">Date</div>
-                <div id="clock-display">
-                    <div class="flip-unit" id="flip-hour">00</div>
-                    <div class="flip-sep">:</div>
-                    <div class="flip-unit" id="flip-min">00</div>
+                <div id="hud-top" class="glass-panel">
+                    <div id="date-display" style="display:block; width:100%;">Date</div>
+                    <div id="clock-display">
+                        <div class="flip-unit" id="flip-hour">00</div>
+                        <div class="flip-sep">:</div>
+                        <div class="flip-unit" id="flip-min">00</div>
+                    </div>
                 </div>
             </div>
         </div>

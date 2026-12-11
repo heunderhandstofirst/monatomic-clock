@@ -598,8 +598,19 @@ body {
     flex-shrink: 0;
 }
 
+#hud-right-group {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    /* Keep exact horizontal spacing for 3-unit Hearthstone + 3-unit Clock */
+    width: calc(100vw * 6 / 24 + (98vw - 100vw * 23 / 24) / 2);
+    flex-shrink: 0;
+    pointer-events: none;
+}
+
 #hearthstone-ui {
     /* 3/24ths of width */
+    display: block;
     width: calc(100vw * 3 / 24);
     height: auto;
     object-fit: contain;
@@ -608,7 +619,7 @@ body {
     filter: drop-shadow(0 0 10px rgba(0, 0, 0, 0.5));
     flex-shrink: 0;
     margin-bottom: 0;
-    /* Align with bottom */
+    /* Align with bottom of clock */
 }
 
 /* Clock/Date Box (re-using hud-top ID but it is in bottom row) */
