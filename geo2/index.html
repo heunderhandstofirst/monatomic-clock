@@ -1,0 +1,85 @@
+<!-- MODIFIED BY AGENT AT 2026-02-03 05:27 -->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Worldlight Atlas</title>
+    <link rel="stylesheet" href="css/styles.css?v=67">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Share+Tech+Mono&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div id="app">
+        <!-- Map Container -->
+        <div id="map-container">
+            <div id="map-layer"></div>
+            <!-- Weather Layer (Radar) -->
+            <div id="weather-layer"></div>
+            <!-- Shadow Layer (Blur) -->
+            <canvas id="shadow-canvas"></canvas>
+            <!-- Overlay Layer (Sharp) -->
+            <canvas id="overlay-canvas"></canvas>
+        </div>
+
+        <!-- HUD: Headers & Footers -->
+        <!-- HUD: Headers & Footers -->
+        <!-- HUD: Headers & Footers -->
+        <div id="hud-bottom-row">
+            <div id="hud-left" class="glass-panel">
+                <div id="city-list">
+                    <!-- Cities injected here -->
+                </div>
+            </div>
+
+            <!-- Injected middle element -->
+            <img id="vitruvian-ui" src="Vitruvian.png" alt="Vitruvian Man">
+
+            <div id="hud-top" class="glass-panel">
+                <div id="date-display" style="display:block; width:100%;">Date</div>
+                <div id="clock-display">
+                    <div class="flip-unit" id="flip-hour">00</div>
+                    <div class="flip-sep">:</div>
+                    <div class="flip-unit" id="flip-min">00</div>
+                </div>
+            </div>
+        </div>
+
+        <div id="slideshow-panel">
+            <!-- Slideshow images here -->
+        </div>
+
+        <!-- Top Center Branding -->
+        <div id="top-branding">
+            <div class="brand-sub">THE WORLDLIGHT ATLAS</div>
+        </div>
+
+        <!-- Top Right Status (Compass + Solar) -->
+        <div id="status-top-right">
+            <img id="compass-rose" src="NESW.png" alt="Compass">
+            <div id="hud-bottom-right" class="glass-panel">
+                <div id="solar-info-bottom">Solar Declination: 0°</div>
+            </div>
+        </div>
+
+        <!-- Mechanical Aesthetics (Scale Bars etc) -->
+        <!-- Calibration UI (Hidden by default unless active) -->
+        <div class="scale-bar top"></div>
+        <div class="scale-bar bottom"></div>
+        <!-- Data & Scripts: Loaded sequentially for Global Scope -->
+        <script src="cities.js?v=67"></script>
+        <script src="js/astronomy.js?v=67"></script>
+        <script src="js/map.js?v=67"></script>
+        <script src="js/overlays.js?v=67"></script>
+        <script src="js/solarSystem.js?v=67"></script>
+        <script src="js/ui.js?v=67"></script>
+        <script src="js/weather.js?v=67"></script>
+        <!-- calibration.js removed -->
+        <script src="js/main.js?v=67"></script>
+</body>
+
+</html>
