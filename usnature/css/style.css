@@ -1,0 +1,618 @@
+/* Basic Reset */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #1a1a1a;
+    color: #ffffff;
+    height: 100vh;
+    width: 100vw;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#app-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    max-width: 100%;
+    max-height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#map-container {
+    position: relative;
+    /* Maintain aspect ratio or fit to screen */
+    width: 100%;
+    /* Ensure full width */
+    height: 100%;
+    /* Adjust as needed based on image aspect ratio */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#us-map {
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+    /* Stretch to fill */
+    display: block;
+}
+
+#overlays {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    /* Let clicks pass through to map if needed */
+}
+
+/* UI Layer */
+#ui-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+/* Removed #active-alerts in favor of #awa-ticker */
+
+#clock-container {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    text-align: right;
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(5px);
+    padding: 10px 20px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+#time-display {
+    font-family: 'Roboto Mono', monospace;
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #ffffff;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+#date-display {
+    font-size: 1.1rem;
+    color: #cccccc;
+    margin-top: 5px;
+}
+
+#dashboard {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    /* Moved to right */
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(10px);
+    padding: 15px;
+    /* Reduced padding */
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #fff;
+    font-size: 0.9rem;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+    min-width: 380px;
+    /* Widened */
+}
+
+#dashboard table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+#dashboard th,
+#dashboard td {
+    padding: 4px 12px;
+    /* Reduced vertical padding */
+    text-align: left;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+#dashboard tr:last-child td {
+    border-bottom: none;
+}
+
+.dash-city {
+    font-weight: 600;
+    color: #fff;
+}
+
+.dash-time {
+    font-family: 'Roboto Mono', monospace;
+    color: #ddd;
+}
+
+.dash-temp {
+    font-weight: bold;
+    color: #ffd700;
+}
+
+.dash-sun {
+    font-size: 0.8rem;
+    color: #bbb;
+}
+
+/* Top Tickers (Quake & AWA) */
+#quake-ticker,
+#awa-ticker {
+    position: absolute;
+    top: 0.75%;
+    width: 47%;
+    height: 6%;
+    background: rgba(0, 0, 0, 1.0);
+    border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #fff;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+    overflow: hidden;
+    display: flex;
+}
+
+#quake-ticker {
+    left: 1%;
+}
+
+#awa-ticker {
+    right: 1%;
+}
+
+#quake-description,
+#awa-description {
+    position: absolute;
+    top: 7.2%;
+    font-size: 0.75rem;
+    color: #000000;
+    text-transform: uppercase;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+#quake-description {
+    left: 48%;
+    /* Align with right edge of left ticker */
+    transform: translateX(-100%);
+    /* Right justify against the 48% mark */
+    text-align: right;
+}
+
+#awa-description {
+    right: 48%;
+    /* Align with left edge of right ticker */
+    transform: translateX(100%);
+    /* Left justify against the 48% mark */
+    text-align: left;
+}
+
+/* Quake List (Bottom Right Box) */
+#quake-list {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(10px);
+    padding: 15px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #fff;
+    font-size: 0.9rem;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+    min-width: 250px;
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+#quake-list h3 {
+    margin-bottom: 10px;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #aaaaaa;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding-bottom: 5px;
+}
+
+#quake-items {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.single-ticker {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    padding: 0 15px;
+    animation: fadeIn 0.15s ease-in;
+}
+
+
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+.ticker-line-1 {
+    font-weight: 600;
+    color: #fff;
+    font-size: 1.15rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    width: 100%;
+}
+
+#quake-ticker .ticker-line-1 {
+    text-align: left;
+}
+
+#awa-ticker .ticker-line-1 {
+    text-align: right;
+}
+
+.ticker-line-2 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.85rem;
+    color: #ffffff;
+    font-family: 'Roboto Mono', monospace;
+}
+
+.quake-time {
+    font-size: 0.85rem;
+    color: #ffffff;
+    font-family: 'Roboto Mono', monospace;
+}
+
+.quake-mag {
+    font-weight: bold;
+    color: #ff0000;
+    margin-left: 10px;
+    background: rgba(255, 0, 0, 0.1);
+    padding: 2px 6px;
+    border-radius: 4px;
+    border: 1px solid rgba(255, 0, 0, 0.3);
+}
+
+.icon {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+}
+
+.icon.weather {
+    background-color: #ffd700;
+}
+
+/* Gold */
+.icon.quake {
+    background-color: #ff4500;
+}
+
+/* OrangeRed */
+.icon.weather-alert {
+    border: 2px solid white;
+    border-radius: 50%;
+    animation: blink 1s infinite;
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.8), inset 0 0 10px rgba(0, 0, 0, 0.5);
+    z-index: 100 !important;
+    min-width: 40px;
+    /* Fallback */
+    min-height: 40px;
+    /* Fallback */
+    flex-shrink: 0 !important;
+    display: block !important;
+}
+
+.icon.tornado {
+    background: radial-gradient(circle, #ff0000 0%, #8b0000 100%);
+}
+
+.icon.thunderstorm {
+    background: radial-gradient(circle, #ffa500 0%, #ff8c00 100%);
+}
+
+.icon.flood {
+    background: radial-gradient(circle, #00ff00 0%, #006400 100%);
+}
+
+.icon.winter {
+    background: radial-gradient(circle, #00ffff 0%, #00008b 100%);
+}
+
+.icon.marine {
+    background: radial-gradient(circle, #1e90ff 0%, #000080 100%);
+}
+
+.icon.generic-alert {
+    background: radial-gradient(circle, #ffff00 0%, #b8860b 100%);
+}
+
+@keyframes blink {
+    0% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.5;
+    }
+
+    100% {
+        opacity: 1;
+    }
+}
+
+/* Data Points */
+.data-point {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    pointer-events: auto;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.data-point:hover {
+    transform: translate(-50%, -50%) scale(1.2);
+    z-index: 100;
+}
+
+.weather-marker:hover {
+    transform: scale(1.05);
+    /* Different hover transform to avoid jumping due to missing -50% */
+}
+
+.quake-marker {
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 1);
+    background: linear-gradient(135deg, #ff0000 25%, transparent 25%) -4px 0,
+        linear-gradient(225deg, #ff0000 25%, transparent 25%) -4px 0,
+        linear-gradient(315deg, #ff0000 25%, transparent 25%),
+        linear-gradient(45deg, #ff0000 25%, transparent 25%);
+    background-size: 8px 8px;
+    background-color: #000000;
+    animation: quake-pulse 2s infinite;
+    transform: translate(-50%, -50%) rotate(45deg) !important;
+    /* Force center alignment over exact coordinate */
+}
+
+@keyframes quake-pulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(255, 69, 0, 0.8);
+    }
+
+    70% {
+        box-shadow: 0 0 0 15px rgba(255, 69, 0, 0);
+    }
+
+    100% {
+        box-shadow: 0 0 0 0 rgba(255, 69, 0, 0);
+    }
+}
+
+.weather-marker {
+    background: rgba(0, 0, 0, 0.75);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    backdrop-filter: blur(2px);
+    padding: 2px;
+    border-radius: 4px;
+    color: white;
+    font-size: 0.8rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+    cursor: grab;
+    /* Drag cursor */
+    user-select: none;
+    /* Prevent text selection while dragging */
+    transform: none;
+    /* Override data-point center transform so top-left aligns exactly with x/y % */
+}
+
+.weather-marker:active {
+    cursor: grabbing;
+    background: rgba(0, 0, 0, 0.6);
+    z-index: 1000 !important;
+    /* Ensure it's on top */
+}
+
+.weather-icon-img {
+    width: 40px;
+    height: 40px;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.5));
+}
+
+.weather-info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    line-height: 1.1;
+}
+
+.city-name {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #eee;
+    margin-top: 2px;
+}
+
+.temp-val {
+    font-weight: bold;
+    font-size: 0.9rem;
+    color: #ffd700;
+}
+
+.temp-range {
+    font-size: 0.85rem;
+    color: #fff;
+    font-weight: bold;
+    margin-top: 2px;
+    letter-spacing: 0.5px;
+}
+
+.range-high {
+    color: #ff4500;
+    /* Vibrant Orange Red */
+    text-shadow: 0 0 3px rgba(255, 69, 0, 0.6);
+}
+
+.range-low {
+    color: #00ffff;
+    /* Vibrant Cyan */
+    text-shadow: 0 0 3px rgba(0, 255, 255, 0.6);
+}
+
+/* Legend */
+#weather-legend {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(10px);
+    padding: 10px 20px;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    pointer-events: auto;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.8rem;
+    color: #ddd;
+}
+
+.legend-icon {
+    width: 20px;
+    height: 20px;
+}
+
+.quake-marker-legend {
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 1);
+    background: linear-gradient(135deg, #ff0000 25%, transparent 25%) -4px 0,
+        linear-gradient(225deg, #ff0000 25%, transparent 25%) -4px 0,
+        linear-gradient(315deg, #ff0000 25%, transparent 25%),
+        linear-gradient(45deg, #ff0000 25%, transparent 25%);
+    background-size: 8px 8px;
+    background-color: #000000;
+    transform: rotate(45deg);
+    /* Slightly smaller zigzag for the legend */
+}
+
+/* Extended Forecast */
+#extended-forecast {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    /* Stay on bottom left */
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(10px);
+    padding: 10px;
+    /* Reduced padding */
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #fff;
+    font-size: 0.9rem;
+    /* Increased slightly */
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+    min-width: 320px;
+    /* Expanded width to give days more room */
+    max-height: 60vh;
+    overflow-y: auto;
+}
+
+#extended-forecast h3 {
+    margin-bottom: 10px;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #aaaaaa;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding-bottom: 5px;
+    text-align: center;
+}
+
+.forecast-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 2px 0;
+    /* Tighter vertical spacing */
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.forecast-item:last-child {
+    border-bottom: none;
+}
+
+.forecast-date {
+    font-family: 'Roboto Mono', monospace;
+    color: #ccc;
+    font-size: 0.8rem;
+    white-space: nowrap;
+    text-align: left;
+    width: 90px;
+    min-width: 90px;
+}
+
+.forecast-desc {
+    font-size: 0.8rem;
+    color: #ddd;
+    text-align: left;
+    /* Or center if preferred */
+    flex-grow: 1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    padding: 0 10px;
+}
+
+.forecast-temp {
+    font-weight: bold;
+    color: #ffd700;
+    text-align: right;
+    width: auto;
+    min-width: 50px;
+}
+
+.forecast-temp .low {
+    color: #aaa;
+    font-weight: normal;
+    font-size: 0.8em;
+    margin-left: 4px;
+}

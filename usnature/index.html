@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>US Nature Map</title>
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Roboto+Mono:wght@400;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div id="app-container">
+        <div id="map-container">
+            <img src="USgeographic.png" alt="US Geographic Map" id="us-map">
+            <div id="overlays">
+                <!-- Data points will be injected here -->
+            </div>
+        </div>
+
+        <div id="ui-layer">
+            <div id="awa-ticker">
+                <!-- AWA ticker items injected by JS -->
+            </div>
+
+            <div id="awa-description">
+                Active Severe Weather warnings issued by the National Weather Service.
+            </div>
+
+            <div id="dashboard">
+                <!-- Dashboard content injected by JS -->
+            </div>
+
+            <div id="quake-ticker">
+                <!-- Quake ticker items injected by JS -->
+            </div>
+
+            <div id="quake-description">
+                US based earthquakes in the past 7 days with a reading of 3.0 or greater.
+            </div>
+
+            <div id="extended-forecast">
+                <h3>7-Day Forecast (New Canaan)</h3>
+                <div id="extended-forecast-items">
+                    <!-- Forecast items injected by JS -->
+                </div>
+            </div>
+
+            <div id="debug-info"
+                style="position: absolute; bottom: 10px; right: 10px; background: rgba(0,0,0,0.7); color: lime; padding: 5px; font-family: monospace; display: none;">
+                <!-- Click coordinates for calibration -->
+            </div>
+
+            <div id="weather-legend">
+                <!-- Legend items injected by JS or static -->
+                <div class="legend-item"><img src="assets/icons/sunny.svg" class="legend-icon"> Sunny</div>
+                <div class="legend-item"><img src="assets/icons/partly_cloudy.svg" class="legend-icon"> P. Cloudy</div>
+                <div class="legend-item"><img src="assets/icons/cloudy.svg" class="legend-icon"> Cloudy</div>
+                <div class="legend-item"><img src="assets/icons/rain.svg" class="legend-icon"> Rain</div>
+                <div class="legend-item"><img src="assets/icons/snow.svg" class="legend-icon"> Snow</div>
+                <div class="legend-item"><img src="assets/icons/storm.svg" class="legend-icon"> Storm</div>
+                <div class="legend-item">
+                    <div class="legend-icon quake-marker-legend"></div> Earthquake
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/main.js"></script>
+</body>
+
+</html>
