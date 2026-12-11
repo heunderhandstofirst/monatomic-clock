@@ -9,17 +9,19 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Space+Grotesk:wght@300;500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
+    <script src="helicon-widget.js" defer></script>
 </head>
 <body>
     <canvas id="generative-bg"></canvas>
     
     <nav class="main-nav">
-        <div class="nav-content">
+        <div class="nav-content nav-with-helicon">
             <div class="logo-group">
                 <a href="#hero" class="logo">
                     <img src="Signature.png" alt="David A. Molloy" class="nav-signature" />
                 </a>
             </div>
+            <helicon-art class="nav-helicon"></helicon-art>
             <div class="nav-links">
                 <a href="#statement">Statement</a>
                 <a href="#studio">Studio</a>
@@ -265,6 +267,22 @@
                             <h4>DRAINSPOTTING <span>(2026)</span></h4>
                             <p class="work-medium">Inscriptions Beneath the Pavement</p>
                             <p class="work-focus">Graphite on paper relief rubbings captured directly from urban infrastructure. These works document the tactile language hidden underfoot. The process acts as a record of civic history, utility networks, and public space, transforming utilitarian industrial castings and directional symbols into intimate graphic encounters.</p>
+                        </div>
+                    </article>
+
+                    <article class="work-card fade-in stagger-1">
+                        <div class="work-image work-image-digital">
+                            <helicon-art class="work-helicon"></helicon-art>
+                        </div>
+                        <div class="work-info">
+                            <h4>Digital Art <span>(2026–)</span></h4>
+                            <p class="work-medium">Generative code, algorithmic geometry, interactive web compositions.</p>
+                            <p class="work-focus">Real-time digital studies exploring spatial symmetry, shifting color systems, and generative mechanics.</p>
+                            <div class="work-actions">
+                                <a href="https://www.monatomicclock.com/geo2" target="_blank" rel="noopener noreferrer" class="work-link-btn work-link-btn-primary">
+                                    World Light Atlas ↗
+                                </a>
+                            </div>
                         </div>
                     </article>
 

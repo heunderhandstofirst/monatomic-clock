@@ -103,6 +103,38 @@ h1, h2, h3, h4, h5 {
     align-items: center;
 }
 
+.nav-content.nav-with-helicon {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 1rem;
+}
+
+.nav-content.nav-with-helicon .logo-group {
+    justify-self: start;
+}
+
+.nav-content.nav-with-helicon .nav-helicon {
+    justify-self: center;
+    width: 60px;
+    max-width: 100%;
+}
+
+.nav-content.nav-with-helicon .nav-links {
+    justify-self: end;
+}
+
+@media (max-width: 960px) and (min-width: 601px) {
+    .nav-content.nav-with-helicon {
+        display: flex;
+        justify-content: space-between;
+    }
+
+    .nav-content.nav-with-helicon .nav-helicon {
+        width: 48px;
+    }
+}
+
 .logo-group {
     display: flex;
     align-items: center;
@@ -408,6 +440,21 @@ h1, h2, h3, h4, h5 {
     justify-content: center;
     position: relative;
     overflow: hidden;
+}
+
+.work-image-digital {
+    background: radial-gradient(circle at center, #141418 0%, #000000 75%);
+}
+
+.work-helicon {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    height: 82%;
+    width: auto;
+    aspect-ratio: 1 / 1;
+    z-index: 2;
 }
 
 .placeholder-text {
