@@ -598,7 +598,7 @@ body {
     flex-shrink: 0;
 }
 
-#vitruvian-ui {
+#hearthstone-ui {
     /* 3/24ths of width */
     width: calc(100vw * 3 / 24);
     height: auto;

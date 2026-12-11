@@ -311,12 +311,6 @@ moonImg.onload = () => console.log('Moon Image Loaded:', moonImg.width, moonImg.
 moonImg.onerror = (e) => console.error('Moon Image Error:', e);
 moonImg.src = 'ImLuna.png';
 
-// Load Vitruvian Man Image
-const vitruvianImg = new Image();
-vitruvianImg.onload = () => console.log('Vitruvian Image Loaded:', vitruvianImg.width, vitruvianImg.height);
-vitruvianImg.onerror = (e) => console.error('Vitruvian Image Error:', e);
-vitruvianImg.src = 'Vitruvian.png';
-
 function drawSunIcon(ctx, metrics, sunPos) {
     const coords = project(sunPos.declination, sunPos.longitude, metrics);
     const x = coords.x;
