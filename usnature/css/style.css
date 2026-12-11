@@ -491,21 +491,12 @@ body {
     text-shadow: 0 0 3px rgba(0, 255, 255, 0.6);
 }
 
-/* Bottom Center Group (Legend + Obrador Hearthstone) */
-#bottom-center-group {
-    position: absolute;
-    bottom: 20px;
-    left: 360px;
-    right: 570px;
-    display: flex;
-    align-items: flex-end;
-    justify-content: center;
-    gap: 20px;
-    pointer-events: none;
-}
-
 /* Legend */
 #weather-legend {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
     background: rgba(0, 0, 0, 0.6);
     backdrop-filter: blur(10px);
     padding: 10px 20px;
@@ -514,7 +505,6 @@ body {
     display: flex;
     gap: 15px;
     align-items: center;
-    flex-shrink: 0;
     pointer-events: auto;
 }
 
@@ -524,20 +514,20 @@ body {
     gap: 8px;
     font-size: 0.8rem;
     color: #ddd;
-    white-space: nowrap;
 }
 
 .legend-icon {
     width: 20px;
     height: 20px;
-    flex-shrink: 0;
 }
 
-/* Obrador Hearthstone Link */
+/* Obrador Hearthstone Link (over the Atlantic) */
 #hearthstone-link {
+    position: absolute;
+    top: 60%;
+    right: 20px;
     display: block;
-    width: clamp(130px, 11vw, 220px);
-    flex-shrink: 0;
+    width: clamp(140px, 12vw, 230px);
     line-height: 0;
     pointer-events: auto;
     cursor: pointer;
@@ -557,33 +547,6 @@ body {
 #hearthstone-link:hover #hearthstone-ui {
     opacity: 1;
     transform: scale(1.03);
-}
-
-@media (max-width: 1700px) {
-    #bottom-center-group {
-        left: 350px;
-        right: 550px;
-        gap: 12px;
-    }
-
-    #weather-legend {
-        padding: 8px 14px;
-        gap: 10px;
-    }
-
-    .legend-item {
-        gap: 5px;
-        font-size: 0.75rem;
-    }
-
-    .legend-icon {
-        width: 16px;
-        height: 16px;
-    }
-
-    #hearthstone-link {
-        width: clamp(115px, 9.5vw, 175px);
-    }
 }
 
 .quake-marker-legend {
