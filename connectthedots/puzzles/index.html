@@ -39,7 +39,6 @@
       <div class="lightbox-controls">
         <button class="lb-btn" type="button" onclick="step(-1)">&larr; Prev</button>
         <button class="lb-btn" type="button" onclick="step(1)">Next &rarr;</button>
-        <a class="lb-btn" id="lbSol" href="#">Peek Solution</a>
         <a class="lb-btn" id="lbRaw" href="#" target="_blank" rel="noopener">Open Full PNG</a>
         <button class="lb-btn" type="button" onclick="printCurrent()">Print</button>
         <button class="lb-btn" type="button" onclick="closeModal()">Close (Esc)</button>
@@ -104,7 +103,6 @@
     const lbImg = document.getElementById('lbImg');
     const lbCaption = document.getElementById('lbCaption');
     const lbRaw = document.getElementById('lbRaw');
-    const lbSol = document.getElementById('lbSol');
     let current = 0;
 
     function openAt(idx) {
@@ -115,7 +113,6 @@
       lbImg.alt = 'Puzzle ' + item.letter;
       lbCaption.textContent = 'Puzzle ' + item.letter + ' (' + item.dots + ' dots)';
       lbRaw.href = file;
-      lbSol.href = '../solutions/#' + item.letter;
       lb.classList.add('open');
       history.replaceState(null, '', '#' + item.letter);
     }
