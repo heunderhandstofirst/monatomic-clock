@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MDFM Connects the Dots — Christmas 2026</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="./">MDFM Connects the Dots</a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="./" class="active">Overview</a>
+        <a href="puzzles/">Puzzles (A–T)</a>
+        <a href="solutions/">Solutions (A–T)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">Christmas 2026 Edition</p>
+        <h1>MDFM Connects the Dots</h1>
+        <p class="subtitle">My Dear Friend Maria &middot; Maria Dolores Fritzsche Molloy</p>
+        <p class="meta-line">History, Family, Art &mdash; 20 custom connect-the-dots puzzles (A through T) with matching solutions and puzzle index.</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="puzzles/">Browse Puzzles (A–T)</a>
+          <a class="btn btn-accent" href="solutions/">Browse Solutions (A–T)</a>
+          <button class="btn" type="button" onclick="openModal('PuzzleIndex_MDFM_ConnectsTheDots.png', 'Puzzle Index (A–T)')">View Puzzle Index</button>
+        </div>
+      </div>
+      <div class="cover-frame" onclick="openModal('CoverPage_MDFM_ConnectsTheDots.png', 'Cover Page')" role="button" tabindex="0" aria-label="Enlarge Cover Page">
+        <img src="CoverPage_MDFM_ConnectsTheDots.png" alt="MDFM Connects the Dots Cover Page">
+      </div>
+    </section>
+
+    <section class="book-pages-section">
+      <div class="section-header">
+        <div>
+          <h2>Book Pages</h2>
+          <p>Click any page to view full screen, download, or print.</p>
+        </div>
+      </div>
+
+      <div class="book-pages-grid">
+        <article class="card">
+          <button class="thumb-btn portrait" type="button" onclick="openModal('CoverPage_MDFM_ConnectsTheDots.png', 'Cover Page')">
+            <img src="CoverPage_MDFM_ConnectsTheDots.png" alt="Cover Page" loading="lazy">
+          </button>
+          <div class="card-body">
+            <div>
+              <h3 class="card-title">Cover Page</h3>
+              <p class="card-sub">Title &amp; How to Play</p>
+            </div>
+            <div class="card-actions">
+              <a class="chip-link" href="CoverPage_MDFM_ConnectsTheDots.png" target="_blank" rel="noopener">PNG</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <button class="thumb-btn portrait" type="button" onclick="openModal('SolutionPage_MDFM_ConnectsTheDots.png', 'Solutions Divider Page')">
+            <img src="SolutionPage_MDFM_ConnectsTheDots.png" alt="Solutions Divider Page" loading="lazy">
+          </button>
+          <div class="card-body">
+            <div>
+              <h3 class="card-title">Solution Page</h3>
+              <p class="card-sub">Solutions Section Divider</p>
+            </div>
+            <div class="card-actions">
+              <a class="chip-link" href="SolutionPage_MDFM_ConnectsTheDots.png" target="_blank" rel="noopener">PNG</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <button class="thumb-btn portrait" type="button" onclick="openModal('PuzzleIndex_MDFM_ConnectsTheDots.png', 'Puzzle Index (A–T)')">
+            <img src="PuzzleIndex_MDFM_ConnectsTheDots.png" alt="Puzzle Index" loading="lazy">
+          </button>
+          <div class="card-body">
+            <div>
+              <h3 class="card-title">Puzzle Index</h3>
+              <p class="card-sub">Titles &amp; Dot Counts (A–T)</p>
+            </div>
+            <div class="card-actions">
+              <a class="chip-link" href="PuzzleIndex_MDFM_ConnectsTheDots.png" target="_blank" rel="noopener">PNG</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Page viewer">
+    <div class="lightbox-bar">
+      <div class="lightbox-caption" id="lbCaption"></div>
+      <div class="lightbox-controls">
+        <a class="lb-btn" id="lbRaw" href="#" target="_blank" rel="noopener">Open Full PNG</a>
+        <button class="lb-btn" type="button" onclick="printCurrent()">Print</button>
+        <button class="lb-btn" type="button" onclick="closeModal()">Close (Esc)</button>
+      </div>
+    </div>
+    <div class="lightbox-stage" onclick="if (event.target === this) closeModal();">
+      <img id="lbImg" src="" alt="">
+    </div>
+  </div>
+
+  <footer>
+    MDFM Connects the Dots &middot; Christmas 2026 &middot; <a href="https://www.monatomicclock.com/">monatomicclock.com</a>
+  </footer>
+
+  <script>
+    const lb = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lbImg');
+    const lbCaption = document.getElementById('lbCaption');
+    const lbRaw = document.getElementById('lbRaw');
+
+    function openModal(src, title) {
+      lbImg.src = src;
+      lbImg.alt = title;
+      lbCaption.textContent = title;
+      lbRaw.href = src;
+      lb.classList.add('open');
+    }
+
+    function closeModal() {
+      lb.classList.remove('open');
+    }
+
+    function printCurrent() {
+      const w = window.open('', '_blank');
+      if (!w) return;
+      const src = lbImg.src;
+      const title = lbCaption.textContent;
+      w.document.write('<!DOCTYPE html><html><head><title>' + title + '</title><style>body{margin:0;display:flex;align-items:center;justify-content:center;min-height:100vh;}img{max-width:100%;max-height:100vh;object-fit:contain;}</style></head><body><img src="' + src + '" onload="window.print()"></body></html>');
+      w.document.close();
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && lb.classList.contains('open')) closeModal();
+    });
+  </script>
+</body>
+</html>

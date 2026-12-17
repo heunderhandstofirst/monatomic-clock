@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Puzzles (A–T) — MDFM Connects the Dots</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../">MDFM Connects the Dots</a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="../">Overview</a>
+        <a href="./" class="active">Puzzles (A–T)</a>
+        <a href="../solutions/">Solutions (A–T)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="section-header">
+      <div>
+        <p class="eyebrow">20 Connect-the-Dots Puzzles</p>
+        <h1>Puzzles A through T</h1>
+        <p>Click any puzzle to view full screen or print. Titles are hidden so nothing is spoiled.</p>
+      </div>
+      <div class="btn-row">
+        <a class="btn" href="../solutions/">Go to Solutions</a>
+      </div>
+    </div>
+
+    <section class="gallery-grid" id="grid" aria-label="Puzzles gallery"></section>
+  </main>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Puzzle viewer">
+    <div class="lightbox-bar">
+      <div class="lightbox-caption" id="lbCaption"></div>
+      <div class="lightbox-controls">
+        <button class="lb-btn" type="button" onclick="step(-1)">&larr; Prev</button>
+        <button class="lb-btn" type="button" onclick="step(1)">Next &rarr;</button>
+        <a class="lb-btn" id="lbSol" href="#">Peek Solution</a>
+        <a class="lb-btn" id="lbRaw" href="#" target="_blank" rel="noopener">Open Full PNG</a>
+        <button class="lb-btn" type="button" onclick="printCurrent()">Print</button>
+        <button class="lb-btn" type="button" onclick="closeModal()">Close (Esc)</button>
+      </div>
+    </div>
+    <div class="lightbox-stage" onclick="if (event.target === this) closeModal();">
+      <img id="lbImg" src="" alt="">
+    </div>
+  </div>
+
+  <footer>
+    MDFM Connects the Dots &middot; <a href="../">Overview</a> &middot; <a href="../solutions/">Solutions</a>
+  </footer>
+
+  <script>
+    const items = [
+      { letter: 'A', dots: 100 },
+      { letter: 'B', dots: 153 },
+      { letter: 'C', dots: 115 },
+      { letter: 'D', dots: 132 },
+      { letter: 'E', dots: 192 },
+      { letter: 'F', dots: 119 },
+      { letter: 'G', dots: 147 },
+      { letter: 'H', dots: 170 },
+      { letter: 'I', dots: 127 },
+      { letter: 'J', dots: 225 },
+      { letter: 'K', dots: 195 },
+      { letter: 'L', dots: 145 },
+      { letter: 'M', dots: 174 },
+      { letter: 'N', dots: 192 },
+      { letter: 'O', dots: 142 },
+      { letter: 'P', dots: 123 },
+      { letter: 'Q', dots: 223 },
+      { letter: 'R', dots: 170 },
+      { letter: 'S', dots: 118 },
+      { letter: 'T', dots: 90 }
+    ];
+
+    const grid = document.getElementById('grid');
+    items.forEach((item, idx) => {
+      const file = item.letter + '.png';
+      const card = document.createElement('article');
+      card.className = 'card';
+      card.innerHTML =
+        '<button class="thumb-btn" type="button" aria-label="View Puzzle ' + item.letter + '">' +
+          '<img src="' + file + '" alt="Puzzle ' + item.letter + '" loading="lazy">' +
+        '</button>' +
+        '<div class="card-body">' +
+          '<div>' +
+            '<h2 class="card-title">Puzzle ' + item.letter + '</h2>' +
+            '<p class="card-sub">' + item.dots + ' dots</p>' +
+          '</div>' +
+          '<div class="card-actions">' +
+            '<a class="chip-link" href="' + file + '" target="_blank" rel="noopener">PNG</a>' +
+          '</div>' +
+        '</div>';
+      card.querySelector('.thumb-btn').addEventListener('click', () => openAt(idx));
+      grid.appendChild(card);
+    });
+
+    const lb = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lbImg');
+    const lbCaption = document.getElementById('lbCaption');
+    const lbRaw = document.getElementById('lbRaw');
+    const lbSol = document.getElementById('lbSol');
+    let current = 0;
+
+    function openAt(idx) {
+      current = (idx + items.length) % items.length;
+      const item = items[current];
+      const file = item.letter + '.png';
+      lbImg.src = file;
+      lbImg.alt = 'Puzzle ' + item.letter;
+      lbCaption.textContent = 'Puzzle ' + item.letter + ' (' + item.dots + ' dots)';
+      lbRaw.href = file;
+      lbSol.href = '../solutions/#' + item.letter;
+      lb.classList.add('open');
+      history.replaceState(null, '', '#' + item.letter);
+    }
+
+    function step(delta) {
+      openAt(current + delta);
+    }
+
+    function closeModal() {
+      lb.classList.remove('open');
+      history.replaceState(null, '', window.location.pathname);
+    }
+
+    function printCurrent() {
+      const w = window.open('', '_blank');
+      if (!w) return;
+      const src = lbImg.src;
+      const title = lbCaption.textContent;
+      w.document.write('<!DOCTYPE html><html><head><title>' + title + '</title><style>body{margin:0;display:flex;align-items:center;justify-content:center;min-height:100vh;}img{max-width:100%;max-height:100vh;object-fit:contain;}</style></head><body><img src="' + src + '" onload="window.print()"></body></html>');
+      w.document.close();
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (!lb.classList.contains('open')) return;
+      if (e.key === 'Escape') closeModal();
+      else if (e.key === 'ArrowRight') step(1);
+      else if (e.key === 'ArrowLeft') step(-1);
+    });
+
+    if (window.location.hash) {
+      const letter = window.location.hash.slice(1).toUpperCase();
+      const idx = items.findIndex((x) => x.letter === letter);
+      if (idx >= 0) openAt(idx);
+    }
+  </script>
+</body>
+</html>
