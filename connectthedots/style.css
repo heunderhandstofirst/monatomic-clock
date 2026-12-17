@@ -348,57 +348,100 @@ h1 {
 }
 
 .solution-cell {
+  list-style: none;
+}
+
+.sol-card-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
   background: var(--paper);
   border: 1px solid var(--border);
   border-radius: 12px;
-  padding: 1.15rem 1.35rem;
+  padding: 1.5rem 1rem;
   box-shadow: var(--shadow);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1.5rem;
-  transition: transform 0.12s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+  font-family: Georgia, "Times New Roman", Garamond, serif;
+  font-size: 2.1rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--ink);
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.12s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
 }
 
-.solution-cell:hover {
+.sol-card-link:hover {
   transform: translateY(-2px);
-  border-color: #c7bba6;
+  border-color: var(--accent);
+  color: var(--accent);
+  background: #fcfaf5;
   box-shadow: var(--shadow-hover);
 }
 
-.sol-letter-link {
-  font-family: Georgia, "Times New Roman", Garamond, serif;
-  font-size: 1.9rem;
-  font-weight: 700;
-  line-height: 1.1;
-  color: var(--ink);
-  text-decoration: none;
-  padding: 0.25rem 0.7rem;
-  border-radius: 8px;
-  transition: color 0.15s ease, background 0.15s ease;
+.lightbox-pair {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  align-items: center;
+  justify-items: center;
+  padding: 0.5rem;
 }
 
-.sol-letter-link:hover {
-  color: var(--accent);
-  background: var(--bg);
+.lightbox-pane {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
 }
 
-.sol-image-link {
-  font-size: 0.92rem;
-  font-weight: 500;
-  color: var(--accent);
-  text-decoration: none;
-  padding: 0.35rem 0.85rem;
-  border-radius: 999px;
-  border: 1px solid var(--border);
-  background: var(--bg);
-  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+.lightbox-pane-label {
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
 
-.sol-image-link:hover {
-  color: var(--accent-hover);
-  background: #ece5d8;
-  border-color: var(--accent);
+.lightbox-pane a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  max-height: calc(100% - 2rem);
+  min-height: 0;
+}
+
+.lightbox-pane img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  background: #ffffff;
+  border-radius: 6px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+}
+
+@media (max-width: 760px) {
+  .lightbox-pair {
+    grid-template-columns: 1fr;
+    overflow-y: auto;
+    align-items: start;
+  }
+
+  .lightbox-pane {
+    height: auto;
+  }
+
+  .lightbox-pane a {
+    max-height: 44vh;
+  }
 }
 
 /* Lightbox modal */

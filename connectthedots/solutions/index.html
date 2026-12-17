@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Solutions — MDFM Connects the Dots</title>
-  <link rel="stylesheet" href="../style.css?v=2">
+  <link rel="stylesheet" href="../style.css?v=3">
 </head>
 <body>
   <header class="topbar">
@@ -23,26 +23,35 @@
       <div>
         <p class="eyebrow">Solutions A through T</p>
         <h1>Solutions</h1>
-        <p>Click a letter for the connect-the-dots solution, or click <strong>image</strong> for the original photo.</p>
+        <p>Click any letter to view its connect-the-dots solution alongside the original photo.</p>
       </div>
     </div>
 
-    <ul class="solution-grid" id="solutionGrid" aria-label="Solutions and original images"></ul>
+    <ul class="solution-grid" id="solutionGrid" aria-label="Solutions A through T"></ul>
   </main>
 
-  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer">
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Solution and original photo viewer">
     <div class="lightbox-bar">
       <div class="lightbox-caption" id="lbCaption"></div>
       <div class="lightbox-controls">
-        <button class="lb-btn" id="lbToggle" type="button"></button>
         <a class="lb-btn" id="lbPuz" href="#">View Puzzle</a>
-        <a class="lb-btn" id="lbRaw" href="#" target="_blank" rel="noopener">Open Full Image</a>
-        <button class="lb-btn" type="button" onclick="printCurrent()">Print</button>
+        <button class="lb-btn" type="button" onclick="printSolution()">Print Solution</button>
         <button class="lb-btn" type="button" onclick="closeModal()">Close (Esc)</button>
       </div>
     </div>
-    <div class="lightbox-stage" onclick="if (event.target === this) closeModal();">
-      <img id="lbImg" src="" alt="">
+    <div class="lightbox-pair" onclick="if (event.target === this) closeModal();">
+      <div class="lightbox-pane">
+        <div class="lightbox-pane-label">Solution</div>
+        <a id="lbSolLink" href="#" target="_blank" rel="noopener" title="Open full-size solution">
+          <img id="lbSolImg" src="" alt="">
+        </a>
+      </div>
+      <div class="lightbox-pane">
+        <div class="lightbox-pane-label">Original Photo</div>
+        <a id="lbOrigLink" href="#" target="_blank" rel="noopener" title="Open full-size original photo">
+          <img id="lbOrigImg" src="" alt="">
+        </a>
+      </div>
     </div>
   </div>
 
@@ -58,68 +67,59 @@
       const li = document.createElement('li');
       li.className = 'solution-cell';
 
-      const solLink = document.createElement('a');
-      solLink.className = 'sol-letter-link';
-      solLink.href = letter + '.png';
-      solLink.textContent = letter;
-      solLink.setAttribute('aria-label', 'Solution ' + letter);
-      solLink.addEventListener('click', (e) => {
+      const link = document.createElement('a');
+      link.className = 'sol-card-link';
+      link.href = '#' + letter;
+      link.textContent = letter;
+      link.setAttribute('aria-label', 'View Solution ' + letter + ' and original photo');
+      link.addEventListener('click', (e) => {
         if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
         e.preventDefault();
-        openItem(letter, 'solution');
+        openPair(letter);
       });
 
-      const imgLink = document.createElement('a');
-      imgLink.className = 'sol-image-link';
-      imgLink.href = '../originals/Original_' + letter + '.jpg';
-      imgLink.textContent = 'image';
-      imgLink.setAttribute('aria-label', 'Original image ' + letter);
-      imgLink.addEventListener('click', (e) => {
-        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-        e.preventDefault();
-        openItem(letter, 'original');
-      });
-
-      li.appendChild(solLink);
-      li.appendChild(imgLink);
+      li.appendChild(link);
       grid.appendChild(li);
     });
 
     const lb = document.getElementById('lightbox');
-    const lbImg = document.getElementById('lbImg');
     const lbCaption = document.getElementById('lbCaption');
-    const lbRaw = document.getElementById('lbRaw');
     const lbPuz = document.getElementById('lbPuz');
-    const lbToggle = document.getElementById('lbToggle');
+    const lbSolImg = document.getElementById('lbSolImg');
+    const lbSolLink = document.getElementById('lbSolLink');
+    const lbOrigImg = document.getElementById('lbOrigImg');
+    const lbOrigLink = document.getElementById('lbOrigLink');
 
-    function openItem(letter, kind) {
-      const isOrig = kind === 'original';
-      const src = isOrig ? '../originals/Original_' + letter + '.jpg' : letter + '.png';
-      const caption = isOrig ? letter + ' — Original Image' : 'Solution ' + letter;
+    function openPair(letter) {
+      const solSrc = letter + '.png';
+      const origSrc = '../originals/Original_' + letter + '.jpg';
 
-      lbImg.src = src;
-      lbImg.alt = caption;
-      lbCaption.textContent = caption;
-      lbRaw.href = src;
+      lbCaption.textContent = 'Solution ' + letter;
       lbPuz.href = '../puzzles/#' + letter;
 
-      lbToggle.textContent = isOrig ? 'View Solution' : 'View Original Image';
-      lbToggle.onclick = () => openItem(letter, isOrig ? 'solution' : 'original');
+      lbSolImg.src = solSrc;
+      lbSolImg.alt = 'Solution ' + letter;
+      lbSolLink.href = solSrc;
+
+      lbOrigImg.src = origSrc;
+      lbOrigImg.alt = 'Original photo ' + letter;
+      lbOrigLink.href = origSrc;
 
       lb.classList.add('open');
-      history.replaceState(null, '', '#' + (isOrig ? 'Original_' + letter : letter));
+      history.replaceState(null, '', '#' + letter);
     }
 
     function closeModal() {
       lb.classList.remove('open');
-      lbImg.src = '';
+      lbSolImg.src = '';
+      lbOrigImg.src = '';
       history.replaceState(null, '', window.location.pathname);
     }
 
-    function printCurrent() {
+    function printSolution() {
       const w = window.open('', '_blank');
       if (!w) return;
-      const src = lbImg.src;
+      const src = lbSolImg.src;
       const title = lbCaption.textContent;
       w.document.write('<!DOCTYPE html><html><head><title>' + title + '</title><style>body{margin:0;display:flex;align-items:center;justify-content:center;min-height:100vh;}img{max-width:100%;max-height:100vh;object-fit:contain;}</style></head><body><img src="' + src + '" onload="window.print()"></body></html>');
       w.document.close();
@@ -130,12 +130,8 @@
     });
 
     if (window.location.hash) {
-      const upper = window.location.hash.slice(1).toUpperCase();
-      if (upper.startsWith('ORIGINAL_') && letters.includes(upper.slice(9))) {
-        openItem(upper.slice(9), 'original');
-      } else if (letters.includes(upper)) {
-        openItem(upper, 'solution');
-      }
+      const upper = window.location.hash.slice(1).toUpperCase().replace(/^ORIGINAL_/, '');
+      if (letters.includes(upper)) openPair(upper);
     }
   </script>
 </body>
