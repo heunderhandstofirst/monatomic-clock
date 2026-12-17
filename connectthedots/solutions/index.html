@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Solutions (A–T) — MDFM Connects the Dots</title>
+  <title>Solutions — MDFM Connects the Dots</title>
   <link rel="stylesheet" href="../style.css">
 </head>
 <body>
@@ -21,25 +21,19 @@
   <main class="container">
     <div class="section-header">
       <div>
-        <p class="eyebrow">20 Completed Solutions</p>
-        <h1>Solutions A through T</h1>
-        <p>Click any solution to view full screen or print.</p>
-      </div>
-      <div class="btn-row">
-        <button class="btn" type="button" id="toggleTitlesBtn" onclick="toggleTitles()">Show Titles</button>
-        <a class="btn" href="../PuzzleIndex_MDFM_ConnectsTheDots.png" target="_blank" rel="noopener">Puzzle Index PNG</a>
+        <p class="eyebrow">Spoiler-Free Index</p>
+        <h1>Solutions</h1>
+        <p>Click a file name below to view that solution.</p>
       </div>
     </div>
 
-    <section class="gallery-grid" id="grid" aria-label="Solutions gallery"></section>
+    <ul class="file-list" id="fileList" aria-label="Solution files"></ul>
   </main>
 
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Solution viewer">
     <div class="lightbox-bar">
       <div class="lightbox-caption" id="lbCaption"></div>
       <div class="lightbox-controls">
-        <button class="lb-btn" type="button" onclick="step(-1)">&larr; Prev</button>
-        <button class="lb-btn" type="button" onclick="step(1)">Next &rarr;</button>
         <a class="lb-btn" id="lbPuz" href="#">View Puzzle</a>
         <a class="lb-btn" id="lbRaw" href="#" target="_blank" rel="noopener">Open Full PNG</a>
         <button class="lb-btn" type="button" onclick="printCurrent()">Print</button>
@@ -56,97 +50,41 @@
   </footer>
 
   <script>
-    const items = [
-      { letter: 'A', dots: 100, title: 'Lifeguard Station' },
-      { letter: 'B', dots: 153, title: 'Ocampo Day & Flag' },
-      { letter: 'C', dots: 115, title: 'George Washington' },
-      { letter: 'D', dots: 132, title: 'Baker & Tonks' },
-      { letter: 'E', dots: 192, title: 'Ponte Vecchio' },
-      { letter: 'F', dots: 119, title: 'Ocampo Breakfast Bar' },
-      { letter: 'G', dots: 147, title: 'Backyard Badminton' },
-      { letter: 'H', dots: 170, title: 'Luca' },
-      { letter: 'I', dots: 127, title: 'Bullpen Door & Cacti' },
-      { letter: 'J', dots: 225, title: 'Barcelona Cafe' },
-      { letter: 'K', dots: 195, title: 'Popso Indian Motif' },
-      { letter: 'L', dots: 145, title: 'Ocampo Patio at Night' },
-      { letter: 'M', dots: 174, title: 'Dino' },
-      { letter: 'N', dots: 192, title: 'Venice Canal' },
-      { letter: 'O', dots: 142, title: 'CHR Fireplace' },
-      { letter: 'P', dots: 123, title: 'Ocampo Backyard Basketball & Palms' },
-      { letter: 'Q', dots: 223, title: 'MDFM Portrait' },
-      { letter: 'R', dots: 170, title: 'CHR Homestead' },
-      { letter: 'S', dots: 118, title: 'Notorious' },
-      { letter: 'T', dots: 90,  title: 'Mayflower' }
-    ];
+    const letters = 'ABCDEFGHIJKLMNOPQRST'.split('');
+    const list = document.getElementById('fileList');
 
-    let showTitles = false;
-    const grid = document.getElementById('grid');
-
-    function renderGrid() {
-      grid.innerHTML = '';
-      items.forEach((item, idx) => {
-        const file = item.letter + '.png';
-        const card = document.createElement('article');
-        card.className = 'card';
-        const subtitle = showTitles ? item.title + ' (' + item.dots + ' dots)' : item.dots + ' dots';
-        card.innerHTML =
-          '<button class="thumb-btn" type="button" aria-label="View Solution ' + item.letter + '">' +
-            '<img src="' + file + '" alt="Solution ' + item.letter + '" loading="lazy">' +
-          '</button>' +
-          '<div class="card-body">' +
-            '<div>' +
-              '<h2 class="card-title">Solution ' + item.letter + '</h2>' +
-              '<p class="card-sub">' + subtitle + '</p>' +
-            '</div>' +
-            '<div class="card-actions">' +
-              '<a class="chip-link" href="' + file + '" target="_blank" rel="noopener">PNG</a>' +
-            '</div>' +
-          '</div>';
-        card.querySelector('.thumb-btn').addEventListener('click', () => openAt(idx));
-        grid.appendChild(card);
-      });
-    }
-
-    function toggleTitles() {
-      showTitles = !showTitles;
-      document.getElementById('toggleTitlesBtn').textContent = showTitles ? 'Hide Titles' : 'Show Titles';
-      renderGrid();
-      if (lb.classList.contains('open')) updateCaption();
-    }
+    letters.forEach((letter) => {
+      const file = letter + '.png';
+      const li = document.createElement('li');
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'file-link-btn';
+      btn.textContent = file;
+      btn.addEventListener('click', () => openSolution(letter));
+      li.appendChild(btn);
+      list.appendChild(li);
+    });
 
     const lb = document.getElementById('lightbox');
     const lbImg = document.getElementById('lbImg');
     const lbCaption = document.getElementById('lbCaption');
     const lbRaw = document.getElementById('lbRaw');
     const lbPuz = document.getElementById('lbPuz');
-    let current = 0;
 
-    function updateCaption() {
-      const item = items[current];
-      lbCaption.textContent = showTitles
-        ? 'Solution ' + item.letter + ' — ' + item.title + ' (' + item.dots + ' dots)'
-        : 'Solution ' + item.letter + ' (' + item.dots + ' dots)';
-    }
-
-    function openAt(idx) {
-      current = (idx + items.length) % items.length;
-      const item = items[current];
-      const file = item.letter + '.png';
+    function openSolution(letter) {
+      const file = letter + '.png';
       lbImg.src = file;
-      lbImg.alt = 'Solution ' + item.letter;
-      updateCaption();
+      lbImg.alt = file;
+      lbCaption.textContent = file;
       lbRaw.href = file;
-      lbPuz.href = '../puzzles/#' + item.letter;
+      lbPuz.href = '../puzzles/#' + letter;
       lb.classList.add('open');
-      history.replaceState(null, '', '#' + item.letter);
-    }
-
-    function step(delta) {
-      openAt(current + delta);
+      history.replaceState(null, '', '#' + letter);
     }
 
     function closeModal() {
       lb.classList.remove('open');
+      lbImg.src = '';
       history.replaceState(null, '', window.location.pathname);
     }
 
@@ -160,18 +98,12 @@
     }
 
     document.addEventListener('keydown', (e) => {
-      if (!lb.classList.contains('open')) return;
-      if (e.key === 'Escape') closeModal();
-      else if (e.key === 'ArrowRight') step(1);
-      else if (e.key === 'ArrowLeft') step(-1);
+      if (e.key === 'Escape' && lb.classList.contains('open')) closeModal();
     });
-
-    renderGrid();
 
     if (window.location.hash) {
       const letter = window.location.hash.slice(1).toUpperCase();
-      const idx = items.findIndex((x) => x.letter === letter);
-      if (idx >= 0) openAt(idx);
+      if (letters.includes(letter)) openSolution(letter);
     }
   </script>
 </body>
