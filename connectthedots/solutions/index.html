@@ -21,21 +21,22 @@
   <main class="container">
     <div class="section-header">
       <div>
-        <p class="eyebrow">Solutions A through T</p>
+        <p class="eyebrow">Solutions &amp; Originals (A through T)</p>
         <h1>Solutions</h1>
-        <p>Click a file name below to view that solution.</p>
+        <p>Click a solution file or its paired original photo to view it.</p>
       </div>
     </div>
 
-    <ul class="file-list" id="fileList" aria-label="Solution files"></ul>
+    <ul class="pair-list" id="pairList" aria-label="Solutions and original photos"></ul>
   </main>
 
-  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Solution viewer">
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer">
     <div class="lightbox-bar">
       <div class="lightbox-caption" id="lbCaption"></div>
       <div class="lightbox-controls">
+        <button class="lb-btn" id="lbToggle" type="button"></button>
         <a class="lb-btn" id="lbPuz" href="#">View Puzzle</a>
-        <a class="lb-btn" id="lbRaw" href="#" target="_blank" rel="noopener">Open Full PNG</a>
+        <a class="lb-btn" id="lbRaw" href="#" target="_blank" rel="noopener">Open Full Image</a>
         <button class="lb-btn" type="button" onclick="printCurrent()">Print</button>
         <button class="lb-btn" type="button" onclick="closeModal()">Close (Esc)</button>
       </div>
@@ -51,17 +52,29 @@
 
   <script>
     const letters = 'ABCDEFGHIJKLMNOPQRST'.split('');
-    const list = document.getElementById('fileList');
+    const list = document.getElementById('pairList');
 
     letters.forEach((letter) => {
-      const file = letter + '.png';
+      const solFile = letter + '.png';
+      const origFile = 'Original_' + letter + '.jpg';
+
       const li = document.createElement('li');
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'file-link-btn';
-      btn.textContent = file;
-      btn.addEventListener('click', () => openSolution(letter));
-      li.appendChild(btn);
+      li.className = 'pair-row';
+
+      const solBtn = document.createElement('button');
+      solBtn.type = 'button';
+      solBtn.className = 'file-link-btn';
+      solBtn.textContent = solFile;
+      solBtn.addEventListener('click', () => openItem(letter, 'solution'));
+
+      const origBtn = document.createElement('button');
+      origBtn.type = 'button';
+      origBtn.className = 'file-link-btn original';
+      origBtn.textContent = origFile;
+      origBtn.addEventListener('click', () => openItem(letter, 'original'));
+
+      li.appendChild(solBtn);
+      li.appendChild(origBtn);
       list.appendChild(li);
     });
 
@@ -70,21 +83,35 @@
     const lbCaption = document.getElementById('lbCaption');
     const lbRaw = document.getElementById('lbRaw');
     const lbPuz = document.getElementById('lbPuz');
+    const lbToggle = document.getElementById('lbToggle');
 
-    function openSolution(letter) {
-      const file = letter + '.png';
-      lbImg.src = file;
+    let currentLetter = null;
+    let currentKind = 'solution';
+
+    function openItem(letter, kind) {
+      currentLetter = letter;
+      currentKind = kind;
+      const isOrig = kind === 'original';
+      const file = isOrig ? 'Original_' + letter + '.jpg' : letter + '.png';
+      const src = isOrig ? '../originals/' + file : file;
+
+      lbImg.src = src;
       lbImg.alt = file;
       lbCaption.textContent = file;
-      lbRaw.href = file;
+      lbRaw.href = src;
       lbPuz.href = '../puzzles/#' + letter;
+
+      lbToggle.textContent = isOrig ? 'View Solution (' + letter + '.png)' : 'View Original (Original_' + letter + '.jpg)';
+      lbToggle.onclick = () => openItem(letter, isOrig ? 'solution' : 'original');
+
       lb.classList.add('open');
-      history.replaceState(null, '', '#' + letter);
+      history.replaceState(null, '', '#' + (isOrig ? 'Original_' + letter : letter));
     }
 
     function closeModal() {
       lb.classList.remove('open');
       lbImg.src = '';
+      currentLetter = null;
       history.replaceState(null, '', window.location.pathname);
     }
 
@@ -102,8 +129,13 @@
     });
 
     if (window.location.hash) {
-      const letter = window.location.hash.slice(1).toUpperCase();
-      if (letters.includes(letter)) openSolution(letter);
+      const raw = window.location.hash.slice(1);
+      const upper = raw.toUpperCase();
+      if (upper.startsWith('ORIGINAL_') && letters.includes(upper.slice(9))) {
+        openItem(upper.slice(9), 'original');
+      } else if (letters.includes(upper)) {
+        openItem(upper, 'solution');
+      }
     }
   </script>
 </body>
