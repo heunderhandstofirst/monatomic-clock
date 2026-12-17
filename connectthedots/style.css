@@ -326,58 +326,79 @@ h1 {
   background: #eae4d6;
 }
 
-.pair-list {
+.solution-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
-  gap: 0.75rem;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.85rem;
   list-style: none;
   padding: 0;
   margin: 0;
 }
 
-.pair-row {
-  display: grid;
-  grid-template-columns: 1fr 1.35fr;
-  gap: 0.5rem;
+@media (max-width: 900px) {
+  .solution-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .solution-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.solution-cell {
   background: var(--paper);
   border: 1px solid var(--border);
   border-radius: 12px;
-  padding: 0.55rem;
+  padding: 1rem 0.9rem;
   box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  transition: transform 0.12s ease, border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
-.file-link-btn {
-  width: 100%;
-  background: var(--bg);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 0.75rem 0.85rem;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 0.94rem;
-  font-weight: 600;
+.solution-cell:hover {
+  transform: translateY(-2px);
+  border-color: #c7bba6;
+  box-shadow: var(--shadow-hover);
+}
+
+.sol-letter-link {
+  font-family: Georgia, "Times New Roman", Garamond, serif;
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.1;
   color: var(--ink);
-  cursor: pointer;
-  text-align: center;
-  transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  text-decoration: none;
+  padding: 0.15rem 0.6rem;
+  border-radius: 8px;
+  transition: color 0.15s ease, background 0.15s ease;
 }
 
-.file-link-btn:hover {
-  background: #ffffff;
-  border-color: var(--accent);
+.sol-letter-link:hover {
   color: var(--accent);
-  transform: translateY(-1px);
+  background: var(--bg);
 }
 
-.file-link-btn.original {
-  background: #f3ede1;
-  border-color: #d8ccb8;
-  color: #5a4424;
+.sol-image-link {
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--accent);
+  text-decoration: none;
+  padding: 0.22rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
 
-.file-link-btn.original:hover {
-  background: #ffffff;
-  border-color: var(--accent);
+.sol-image-link:hover {
   color: var(--accent-hover);
+  background: var(--bg);
+  border-color: var(--border);
 }
 
 /* Lightbox modal */

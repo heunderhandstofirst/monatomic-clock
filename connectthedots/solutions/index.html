@@ -21,13 +21,13 @@
   <main class="container">
     <div class="section-header">
       <div>
-        <p class="eyebrow">Solutions &amp; Originals (A through T)</p>
+        <p class="eyebrow">Solutions A through T</p>
         <h1>Solutions</h1>
-        <p>Click a solution file or its paired original photo to view it.</p>
+        <p>Click a letter for the connect-the-dots solution, or click <strong>image</strong> for the original photo.</p>
       </div>
     </div>
 
-    <ul class="pair-list" id="pairList" aria-label="Solutions and original photos"></ul>
+    <ul class="solution-grid" id="solutionGrid" aria-label="Solutions and original images"></ul>
   </main>
 
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer">
@@ -52,30 +52,37 @@
 
   <script>
     const letters = 'ABCDEFGHIJKLMNOPQRST'.split('');
-    const list = document.getElementById('pairList');
+    const grid = document.getElementById('solutionGrid');
 
     letters.forEach((letter) => {
-      const solFile = letter + '.png';
-      const origFile = 'Original_' + letter + '.jpg';
-
       const li = document.createElement('li');
-      li.className = 'pair-row';
+      li.className = 'solution-cell';
 
-      const solBtn = document.createElement('button');
-      solBtn.type = 'button';
-      solBtn.className = 'file-link-btn';
-      solBtn.textContent = solFile;
-      solBtn.addEventListener('click', () => openItem(letter, 'solution'));
+      const solLink = document.createElement('a');
+      solLink.className = 'sol-letter-link';
+      solLink.href = letter + '.png';
+      solLink.textContent = letter;
+      solLink.setAttribute('aria-label', 'Solution ' + letter);
+      solLink.addEventListener('click', (e) => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        e.preventDefault();
+        openItem(letter, 'solution');
+      });
 
-      const origBtn = document.createElement('button');
-      origBtn.type = 'button';
-      origBtn.className = 'file-link-btn original';
-      origBtn.textContent = origFile;
-      origBtn.addEventListener('click', () => openItem(letter, 'original'));
+      const imgLink = document.createElement('a');
+      imgLink.className = 'sol-image-link';
+      imgLink.href = '../originals/Original_' + letter + '.jpg';
+      imgLink.textContent = 'image';
+      imgLink.setAttribute('aria-label', 'Original image ' + letter);
+      imgLink.addEventListener('click', (e) => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        e.preventDefault();
+        openItem(letter, 'original');
+      });
 
-      li.appendChild(solBtn);
-      li.appendChild(origBtn);
-      list.appendChild(li);
+      li.appendChild(solLink);
+      li.appendChild(imgLink);
+      grid.appendChild(li);
     });
 
     const lb = document.getElementById('lightbox');
@@ -85,23 +92,18 @@
     const lbPuz = document.getElementById('lbPuz');
     const lbToggle = document.getElementById('lbToggle');
 
-    let currentLetter = null;
-    let currentKind = 'solution';
-
     function openItem(letter, kind) {
-      currentLetter = letter;
-      currentKind = kind;
       const isOrig = kind === 'original';
-      const file = isOrig ? 'Original_' + letter + '.jpg' : letter + '.png';
-      const src = isOrig ? '../originals/' + file : file;
+      const src = isOrig ? '../originals/Original_' + letter + '.jpg' : letter + '.png';
+      const caption = isOrig ? letter + ' — Original Image' : 'Solution ' + letter;
 
       lbImg.src = src;
-      lbImg.alt = file;
-      lbCaption.textContent = file;
+      lbImg.alt = caption;
+      lbCaption.textContent = caption;
       lbRaw.href = src;
       lbPuz.href = '../puzzles/#' + letter;
 
-      lbToggle.textContent = isOrig ? 'View Solution (' + letter + '.png)' : 'View Original (Original_' + letter + '.jpg)';
+      lbToggle.textContent = isOrig ? 'View Solution' : 'View Original Image';
       lbToggle.onclick = () => openItem(letter, isOrig ? 'solution' : 'original');
 
       lb.classList.add('open');
@@ -111,7 +113,6 @@
     function closeModal() {
       lb.classList.remove('open');
       lbImg.src = '';
-      currentLetter = null;
       history.replaceState(null, '', window.location.pathname);
     }
 
@@ -129,8 +130,7 @@
     });
 
     if (window.location.hash) {
-      const raw = window.location.hash.slice(1);
-      const upper = raw.toUpperCase();
+      const upper = window.location.hash.slice(1).toUpperCase();
       if (upper.startsWith('ORIGINAL_') && letters.includes(upper.slice(9))) {
         openItem(upper.slice(9), 'original');
       } else if (letters.includes(upper)) {
