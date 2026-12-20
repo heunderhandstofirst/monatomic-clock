@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Puzzles (A–K) — M&amp;K Connect the Dots</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../">M&amp;K Connect the Dots</a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="../">Overview</a>
+        <a href="./" class="active">Puzzles (A–K)</a>
+        <a href="../solutions/">Solutions (A–K)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="section-header">
+      <div>
+        <p class="eyebrow">11 Connect-the-Dots Puzzles</p>
+        <h1>Puzzles M&amp;K - A through K</h1>
+        <p>Click any puzzle to view full screen or print. Titles are hidden so nothing is spoiled.</p>
+      </div>
+      <div class="btn-row">
+        <a class="btn" href="../solutions/">Go to Solutions</a>
+      </div>
+    </div>
+
+    <section class="gallery-grid" id="grid" aria-label="Puzzles gallery"></section>
+  </main>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Puzzle viewer">
+    <div class="lightbox-bar">
+      <div class="lightbox-caption" id="lbCaption"></div>
+      <div class="lightbox-controls">
+        <button class="lb-btn" type="button" onclick="step(-1)">&larr; Prev</button>
+        <button class="lb-btn" type="button" onclick="step(1)">Next &rarr;</button>
+        <a class="lb-btn" id="lbRaw" href="#" target="_blank" rel="noopener">Open Full PNG</a>
+        <button class="lb-btn" type="button" onclick="printCurrent()">Print</button>
+        <button class="lb-btn" type="button" onclick="closeModal()">Close (Esc)</button>
+      </div>
+    </div>
+    <div class="lightbox-stage" onclick="if (event.target === this) closeModal();">
+      <img id="lbImg" src="" alt="">
+    </div>
+  </div>
+
+  <footer>
+    M&amp;K Connect the Dots &middot; Christmas 2026 &middot; <a href="https://www.monatomicclock.com/">monatomicclock.com</a> &middot; The Butler Lane Society
+  </footer>
+
+  <script>
+    const items = [
+      { letter: 'A', dots: 180 },
+      { letter: 'B', dots: 173 },
+      { letter: 'C', dots: 178 },
+      { letter: 'D', dots: 152 },
+      { letter: 'E', dots: 162 },
+      { letter: 'F', dots: 175 },
+      { letter: 'G', dots: 150 },
+      { letter: 'H', dots: 321 },
+      { letter: 'I', dots: 204 },
+      { letter: 'J', dots: 243 },
+      { letter: 'K', dots: 256 }
+    ];
+
+    const grid = document.getElementById('grid');
+    items.forEach((item, idx) => {
+      const file = item.letter + '.png';
+      const label = 'M&K - ' + item.letter;
+      const card = document.createElement('article');
+      card.className = 'card';
+      card.innerHTML =
+        '<button class="thumb-btn" type="button" aria-label="View Puzzle ' + label + '">' +
+          '<img src="' + file + '" alt="Puzzle ' + label + '" loading="lazy">' +
+        '</button>' +
+        '<div class="card-body">' +
+          '<div>' +
+            '<h2 class="card-title">' + label + '</h2>' +
+            '<p class="card-sub">' + item.dots + ' dots</p>' +
+          '</div>' +
+          '<div class="card-actions">' +
+            '<a class="chip-link" href="' + file + '" target="_blank" rel="noopener">PNG</a>' +
+          '</div>' +
+        '</div>';
+      card.querySelector('.thumb-btn').addEventListener('click', () => openAt(idx));
+      grid.appendChild(card);
+    });
+
+    const lb = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lbImg');
+    const lbCaption = document.getElementById('lbCaption');
+    const lbRaw = document.getElementById('lbRaw');
+    let current = 0;
+
+    function openAt(idx) {
+      current = (idx + items.length) % items.length;
+      const item = items[current];
+      const file = item.letter + '.png';
+      lbImg.src = file;
+      lbImg.alt = 'M&K - ' + item.letter;
+      lbCaption.textContent = 'M&K - ' + item.letter + ' (' + item.dots + ' dots)';
+      lbRaw.href = file;
+      lb.classList.add('open');
+      history.replaceState(null, '', '#' + item.letter);
+    }
+
+    function step(delta) {
+      openAt(current + delta);
+    }
+
+    function closeModal() {
+      lb.classList.remove('open');
+      history.replaceState(null, '', window.location.pathname);
+    }
+
+    function printCurrent() {
+      const w = window.open('', '_blank');
+      if (!w) return;
+      const src = lbImg.src;
+      const title = lbCaption.textContent;
+      w.document.write('<!DOCTYPE html><html><head><title>' + title + '</title><style>body{margin:0;display:flex;align-items:center;justify-content:center;min-height:100vh;}img{max-width:100%;max-height:100vh;object-fit:contain;}</style></head><body><img src="' + src + '" onload="window.print()"></body></html>');
+      w.document.close();
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (!lb.classList.contains('open')) return;
+      if (e.key === 'Escape') closeModal();
+      else if (e.key === 'ArrowRight') step(1);
+      else if (e.key === 'ArrowLeft') step(-1);
+    });
+
+    if (window.location.hash) {
+      const letter = window.location.hash.slice(1).toUpperCase();
+      const idx = items.findIndex((x) => x.letter === letter);
+      if (idx >= 0) openAt(idx);
+    }
+  </script>
+</body>
+</html>

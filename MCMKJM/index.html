@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>M&amp;K Connect the Dots — Christmas 2026</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="./">M&amp;K Connect the Dots</a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="./" class="active">Overview</a>
+        <a href="puzzles/">Puzzles (A–K)</a>
+        <a href="solutions/">Solutions (A–K)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">Christmas 2026 Edition</p>
+        <h1>M&amp;K Connect the Dots</h1>
+        <p class="subtitle">MCM &middot; KJM</p>
+        <p class="meta-line">Family, Places, Classics &mdash; 11 custom connect-the-dots puzzles (M&amp;K - A through M&amp;K - K) with matching solutions and original photos.</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="puzzles/">Browse Puzzles (A–K)</a>
+          <a class="btn btn-accent" href="solutions/">Browse Solutions (A–K)</a>
+        </div>
+      </div>
+      <div class="cover-frame" onclick="openModal('CoverPage_MCMKJM_ConnectsTheDots.png', 'Cover Page')" role="button" tabindex="0" aria-label="Enlarge Cover Page">
+        <img src="CoverPage_MCMKJM_ConnectsTheDots.png" alt="M&amp;K Connect the Dots Cover Page">
+      </div>
+    </section>
+  </main>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Page viewer">
+    <div class="lightbox-bar">
+      <div class="lightbox-caption" id="lbCaption"></div>
+      <div class="lightbox-controls">
+        <a class="lb-btn" id="lbRaw" href="#" target="_blank" rel="noopener">Open Full PNG</a>
+        <button class="lb-btn" type="button" onclick="printCurrent()">Print</button>
+        <button class="lb-btn" type="button" onclick="closeModal()">Close (Esc)</button>
+      </div>
+    </div>
+    <div class="lightbox-stage" onclick="if (event.target === this) closeModal();">
+      <img id="lbImg" src="" alt="">
+    </div>
+  </div>
+
+  <footer>
+    M&amp;K Connect the Dots &middot; Christmas 2026 &middot; <a href="https://www.monatomicclock.com/">monatomicclock.com</a> &middot; The Butler Lane Society
+  </footer>
+
+  <script>
+    const lb = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lbImg');
+    const lbCaption = document.getElementById('lbCaption');
+    const lbRaw = document.getElementById('lbRaw');
+
+    function openModal(src, title) {
+      lbImg.src = src;
+      lbImg.alt = title;
+      lbCaption.textContent = title;
+      lbRaw.href = src;
+      lb.classList.add('open');
+    }
+
+    function closeModal() {
+      lb.classList.remove('open');
+    }
+
+    function printCurrent() {
+      const w = window.open('', '_blank');
+      if (!w) return;
+      const src = lbImg.src;
+      const title = lbCaption.textContent;
+      w.document.write('<!DOCTYPE html><html><head><title>' + title + '</title><style>body{margin:0;display:flex;align-items:center;justify-content:center;min-height:100vh;}img{max-width:100%;max-height:100vh;object-fit:contain;}</style></head><body><img src="' + src + '" onload="window.print()"></body></html>');
+      w.document.close();
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && lb.classList.contains('open')) closeModal();
+    });
+  </script>
+</body>
+</html>
