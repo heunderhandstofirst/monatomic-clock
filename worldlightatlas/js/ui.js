@@ -30,6 +30,23 @@ const WEATHER_CITIES = [
 function initUI() {
     populateCities();
 
+    // Toggle city & weather panel when clicking the NESW compass star
+    const compassRose = document.getElementById('compass-rose');
+    const hudLeft = document.getElementById('hud-left');
+    if (compassRose && hudLeft) {
+        const toggleCityBox = () => {
+            const isVisible = hudLeft.classList.toggle('is-visible');
+            compassRose.setAttribute('aria-expanded', String(isVisible));
+        };
+        compassRose.addEventListener('click', toggleCityBox);
+        compassRose.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                toggleCityBox();
+            }
+        });
+    }
+
     // Init Slideshow
     const panel = document.getElementById('slideshow-panel');
     if (panel) {

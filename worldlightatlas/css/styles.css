@@ -184,7 +184,18 @@ body {
     width: auto;
     filter: drop-shadow(0 0.4vh 0.6vh rgba(0, 0, 0, 0.5));
     opacity: 0.9;
-    pointer-events: none;
+    pointer-events: auto;
+    cursor: pointer;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    user-select: none;
+}
+
+#compass-rose:hover {
+    opacity: 1;
+}
+
+#compass-rose:active {
+    transform: scale(0.96);
 }
 
 #status-top-right {
@@ -194,7 +205,7 @@ body {
     display: flex;
     align-items: center;
     gap: 1.5vh;
-    z-index: 20;
+    z-index: 30;
     pointer-events: none;
 }
 
@@ -585,7 +596,10 @@ body {
 
 #hud-left {
     position: relative;
-    pointer-events: auto;
+    pointer-events: none;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.2s ease, visibility 0.2s ease;
     /* 17/24ths of width */
     width: calc(100vw * 17 / 24);
     min-width: calc(100vw * 17 / 24);
@@ -596,6 +610,12 @@ body {
     padding: 1.5vh;
     border-radius: 0.8vh;
     flex-shrink: 0;
+}
+
+#hud-left.is-visible {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
 }
 
 #hud-right-group {
